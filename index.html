@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SF Packing List</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a1a2e">
+
+<!-- iOS PWA -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SF Packing">
+<link rel="apple-touch-icon" href="icon-180.png">
+
+<!-- Preconnect -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--a:#E2552C;--al:#FFF0EB;--ab:#f5d0c3;--g:#16a34a;--gl:#f0fdf4;--gb:#bbf7d0;--b:#2563eb;--bl:#eff6ff;--p:#7c3aed;--pl:#f5f3ff;--am:#d97706;--aml:#fffbeb;--red:#dc2626;--redl:#fef2f2;--safe-t:env(safe-area-inset-top);--safe-b:env(safe-area-inset-bottom);}
+body{font-family:'DM Sans','Helvetica Neue',sans-serif;background:#fff;color:#1a1a1a;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;padding-bottom:var(--safe-b);}
+
+/* Install banner */
+.install-banner{display:none;position:fixed;bottom:0;left:0;right:0;z-index:998;padding:14px 20px;padding-bottom:calc(14px + var(--safe-b));background:#fff;border-top:1px solid #eee;box-shadow:0 -4px 20px rgba(0,0,0,.08);animation:slideUp .3s ease;}
+.install-banner.show{display:flex;align-items:center;gap:12px;}
+.install-banner .ib-icon{font-size:28px;flex-shrink:0;}
+.install-banner .ib-text{flex:1;}
+.install-banner .ib-title{font-size:13px;font-weight:600;color:#222;}
+.install-banner .ib-sub{font-size:11px;color:#888;margin-top:1px;}
+.install-banner .ib-btn{padding:8px 18px;background:var(--a);color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;flex-shrink:0;}
+.install-banner .ib-close{width:28px;height:28px;border:none;background:none;color:#ccc;font-size:18px;cursor:pointer;flex-shrink:0;}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+
+/* Hero */
+.hero{position:relative;width:100%;height:230px;overflow:hidden;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 40%,#0f3460 70%,#e94560 100%);padding-top:var(--safe-t);}
+.hero img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,rgba(0,0,0,.12) 55%,rgba(0,0,0,.05) 100%);}
+.hero-c{position:absolute;bottom:0;left:0;right:0;padding:20px 28px;max-width:1300px;margin:0 auto;}
+.hero .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:4px 13px;font-size:10px;font-weight:600;color:#fff;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;}
+.hero h1{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(28px,5vw,46px);font-weight:400;line-height:1.05;color:#fff;margin-bottom:3px;text-shadow:0 2px 12px rgba(0,0,0,.3);}
+.hero .sub{color:rgba(255,255,255,.78);font-size:12px;}
+
+.main{display:flex;max-width:1300px;margin:0 auto;gap:0;}
+.left{flex:1 1 0;min-width:0;padding:20px 22px 80px;border-right:1px solid #f0f0f0;}
+.right{flex:0 0 370px;padding:20px 18px 60px;overflow-y:auto;background:#fafafa;max-height:calc(100vh - 230px);position:sticky;top:0;}
+
+.ma{background:var(--redl);border:1px solid #fecaca;border-radius:10px;padding:12px 16px;margin-bottom:14px;}
+.ma .mt{font-size:12px;font-weight:700;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.ma .ml{display:flex;flex-wrap:wrap;gap:4px;}
+.ma .mg{font-size:10px;font-weight:600;background:#fff;border:1px solid #fecaca;border-radius:6px;padding:3px 8px;color:#b91c1c;}
+
+.wstrip{background:#fafafa;border:1px solid #eee;border-radius:12px;padding:12px 3px;margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.wrow{display:flex;min-width:max-content;}
+.wd{flex:0 0 66px;text-align:center;padding:3px 0;border-right:1px solid #eee;}
+.wd:last-child{border-right:none;}
+.wd .lb{font-size:9px;color:#aaa;font-weight:600;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em;}
+.wd .ic{font-size:19px;margin-bottom:2px;}.wd .hi{font-size:13px;font-weight:700;color:#222;}.wd .lo{font-size:10px;color:#bbb;font-weight:500;}
+
+.srow{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.sc{flex:1 1 80px;border-radius:11px;padding:12px 12px;border:1px solid #eee;background:#fafafa;text-align:center;transition:all .3s;}
+.sc.dn{background:var(--gl);border-color:var(--gb);}
+.sc .sn{font-size:20px;font-weight:700;color:var(--a);}.sc.dn .sn{color:var(--g);}.sc.wt .sn{color:#555;}
+.sc .sl{font-size:9px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.04em;margin-top:2px;}
+
+.gauge{margin-bottom:14px;padding:10px 14px;background:#fafafa;border:1px solid #eee;border-radius:10px;}
+.gauge .gl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+.gauge .gt{font-size:10px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.04em;}
+.gauge .gv{font-size:13px;font-weight:700;}
+.gauge .gbar{height:8px;border-radius:4px;background:#e5e5e5;overflow:hidden;}
+.gauge .gfill{height:100%;border-radius:4px;transition:width .4s cubic-bezier(.4,0,.2,1);}
+.gauge .gsub{font-size:10px;color:#aaa;margin-top:4px;display:flex;justify-content:space-between;}
+
+.prow{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.pc{flex:1 1 130px;border-radius:11px;padding:12px 14px;border:1px solid #eee;background:#fafafa;transition:all .3s;}
+.pc.dn{background:var(--gl);border-color:var(--gb);}
+.pc .ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;}
+.pc .pla{font-size:9px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.05em;}
+.pc .pp{font-size:20px;font-weight:700;}
+.pb{height:4px;border-radius:3px;background:#e5e5e5;overflow:hidden;}
+.pf{height:100%;border-radius:3px;transition:width .4s cubic-bezier(.4,0,.2,1);}
+.pc .ps{font-size:10px;color:#aaa;margin-top:4px;}
+
+.toolbar{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center;}
+.sbox{flex:1 1 140px;position:relative;}
+.sbox input{width:100%;padding:7px 10px 7px 30px;border:1.5px solid #e5e5e5;border-radius:100px;font-size:16px;font-family:inherit;outline:none;background:#fff;-webkit-appearance:none;}
+.sbox input:focus{border-color:var(--a);}
+.sbox svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:#bbb;}
+.iog{display:flex;gap:4px;flex-wrap:wrap;}
+.iobtn{padding:5px 10px;border-radius:7px;font-size:10px;font-weight:600;border:1px solid #eee;background:#fafafa;color:#666;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:4px;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.iobtn:hover{background:#f0f0f0;border-color:#ccc;}
+.iobtn svg{width:12px;height:12px;}
+.iobtn.up{border-color:#c7d2fe;background:var(--bl);color:var(--b);}.iobtn.up:hover{background:#dbeafe;}
+.frow{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;}
+.fb{padding:5px 10px;border-radius:100px;font-size:10px;font-weight:600;border:1.5px solid #e5e5e5;background:#fff;color:#888;cursor:pointer;white-space:nowrap;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:4px;-webkit-tap-highlight-color:transparent;}
+.fb.on{border-color:var(--a);background:var(--al);color:var(--a);}
+.fb .fc{font-size:9px;font-weight:700;background:rgba(0,0,0,.06);border-radius:100px;padding:1px 5px;min-width:18px;text-align:center;}
+.fb.on .fc{background:rgba(226,85,44,.15);}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 22px;border-radius:10px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;color:#fff;z-index:999;pointer-events:none;opacity:0;transition:opacity .3s;}
+.toast.ok{background:var(--g);}.toast.err{background:var(--red);}.toast.show{opacity:1;}
+.timestamp{font-size:10px;color:#bbb;text-align:right;margin-bottom:10px;}
+
+.cats{display:flex;flex-direction:column;gap:5px;}
+.cat{background:#fff;border:1px solid #eee;border-radius:11px;overflow:hidden;transition:all .2s;}
+.cat.op{border-color:#d0d0d0;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+.chd{width:100%;display:flex;align-items:center;gap:9px;padding:11px 14px;background:none;border:none;color:#1a1a1a;cursor:pointer;text-align:left;font-family:inherit;-webkit-tap-highlight-color:transparent;}
+.chd .ci{font-size:20px;}.chd .cif{flex:1;min-width:0;}
+.chd .ct{font-size:14px;font-weight:600;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chd .ct.dn{color:var(--g);}
+.chd .cs{font-size:10px;color:#aaa;margin-top:1px;}
+.chd .cc{font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;flex-shrink:0;}
+.chd .cw{font-size:9px;font-weight:600;color:#aaa;flex-shrink:0;}
+.chd .cv{transition:transform .2s;flex-shrink:0;}.chd .cv.op{transform:rotate(180deg);}
+
+.itms{padding:0 5px 5px;}
+.itm{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:7px;transition:background .15s;min-height:42px;}
+.itm.full{background:var(--gl);}.itm.part{background:var(--aml);}
+.itm .inf{flex:1;min-width:0;}
+.itm .tp{font-size:12.5px;font-weight:500;color:#333;display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+.itm.full .tp{color:#6b7280;}
+.ptag{font-size:8px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:.04em;}
+.itm .nt{font-size:10px;color:#b0b0b0;margin-top:1px;font-style:italic;}
+.itm .wg{font-size:9px;color:#bbb;font-weight:500;margin-top:1px;}.itm .wg strong{color:#888;}
+.stp{display:flex;align-items:center;gap:0;flex-shrink:0;}
+.stp .sb{width:32px;height:32px;border-radius:8px;border:1.5px solid #ddd;background:#fff;color:#888;font-size:17px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;transition:all .12s;line-height:1;user-select:none;-webkit-tap-highlight-color:transparent;}
+.stp .sb:hover{border-color:#bbb;background:#f8f8f8;color:#555;}.stp .sb:active{background:#eee;transform:scale(.94);}
+.stp .sv{width:48px;text-align:center;font-weight:600;line-height:1.1;padding:0 1px;user-select:none;}
+.stp .sv .n{font-size:15px;font-weight:700;transition:color .15s;}
+.stp .sv .d{font-size:9px;color:#aaa;margin-top:1px;}
+.n.match{color:var(--g);}.n.over{color:var(--b);}.n.part{color:var(--am);}.n.zero{color:#ccc;}
+.rm{width:24px;height:24px;border-radius:6px;border:none;background:transparent;color:#ccc;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}.rm:hover{color:#e53e3e;background:#fff5f5;}
+.abtn{width:calc(100% - 6px);padding:10px 12px;margin:3px 3px;background:transparent;border:1px dashed #ddd;border-radius:7px;color:#aaa;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left;display:flex;align-items:center;gap:5px;-webkit-tap-highlight-color:transparent;}.abtn:hover{border-color:#bbb;color:#888;background:#fafafa;}
+.af{margin:5px 8px 6px;padding:10px 12px;background:#fafbfc;border:1px dashed #d0d5dd;border-radius:9px;}
+.af .at{font-size:11px;font-weight:600;color:#666;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;}
+.af .row{display:flex;gap:5px;flex-wrap:wrap;}
+.af input{padding:8px 10px;border:1px solid #ddd;border-radius:7px;font-size:16px;font-family:inherit;outline:none;background:#fff;-webkit-appearance:none;}.af input:focus{border-color:var(--a);}
+.af .fn{flex:1 1 120px;}.af .fq{width:50px;text-align:center;}.af .fw{width:56px;text-align:center;}.af .fnt{flex:1 1 100px;}
+.af .acts{display:flex;gap:6px;margin-top:7px;}
+.ba{padding:8px 16px;background:var(--a);color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;}
+.bc2{padding:8px 14px;background:#f0f0f0;color:#888;border:none;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;}
+.tip{margin-top:18px;padding:12px 14px;background:var(--bl);border:1px solid #dbeafe;border-radius:9px;font-size:11.5px;color:#4b7bb5;line-height:1.55;}.tip strong{color:var(--b);}
+
+/* Saved indicator */
+.saved-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-right:4px;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* Places sidebar */
+.right h2{font-family:'Instrument Serif',Georgia,serif;font-size:24px;font-weight:400;color:#111;margin-bottom:3px;}
+.right .rsub{font-size:11px;color:#999;margin-bottom:16px;}
+.slabel{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;padding:6px 0;border-bottom:2px solid #eee;display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;}
+.slabel.sf{color:var(--a);border-color:var(--al);}.slabel.pa{color:var(--g);border-color:var(--gl);}
+.slabel .tog{margin-left:auto;font-size:9px;color:#bbb;font-weight:500;}
+.place{margin-bottom:12px;border-radius:10px;overflow:hidden;border:1px solid #eee;background:#fff;transition:box-shadow .2s;}
+.place:hover{box-shadow:0 4px 14px rgba(0,0,0,.06);}
+.place-hero{height:90px;display:flex;align-items:center;justify-content:center;}
+.place-hero .ph-emoji{font-size:40px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.2));}
+.place .pi{padding:9px 11px;}
+.place .pn{font-size:13px;font-weight:600;color:#222;margin-bottom:2px;}
+.place .pd{font-size:11px;color:#777;line-height:1.45;}
+.place .ptg{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:600;padding:2px 7px;border-radius:100px;margin-top:5px;}
+.place .ptg.sf{color:var(--a);background:var(--al);}.place .ptg.pa{color:var(--g);background:var(--gl);}
+
+@media print{.hero{height:auto;}.hero img{height:120px;}.right,.install-banner{display:none;}.main{display:block;}.left{border:none;padding:10px;}.iog,.abtn,.af,.toolbar{display:none!important;}.cat{break-inside:avoid;}}
+@media(max-width:960px){.main{flex-direction:column;}.left{border-right:none;padding:16px 14px 40px;}.right{flex:none;width:100%;max-height:none;position:static;border-top:1px solid #eee;padding:20px 14px 60px;}}
+@media(max-width:520px){.hero{height:200px;}.iog{width:100%;}.iobtn{flex:1;justify-content:center;}.stp .sb{width:34px;height:34px;}.stp .sv{width:44px;}.srow{gap:5px;}.sc{padding:10px 8px;}.sc .sn{font-size:17px;}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&h=500&q=80" alt="Golden Gate Bridge"/>
+  <div class="hero-ov"></div>
+  <div class="hero-c">
+    <div class="badge">🌉 &nbsp;San Francisco · Bay Area · 10 Nights</div>
+    <h1>Packing List & Travel Guide</h1>
+    <p class="sub">Mar 27 — Apr 5, 2026 · Highs 15–19°C · Lows 10–12°C · Layers are everything</p>
+  </div>
+</div>
+
+<div class="main">
+<div class="left">
+  <div id="missing"></div>
+  <div class="wstrip"><div class="wrow" id="wr"></div></div>
+  <div class="srow" id="sr"></div>
+  <div id="gw"></div>
+  <div class="prow" id="prog"></div>
+  <div class="toolbar">
+    <div class="sbox"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input type="text" id="search" placeholder="Search items..."></div>
+    <div class="iog">
+      <button class="iobtn up" id="btn-up"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 10v3h12v-3"/><path d="M8 10V2m-3 3l3-3 3 3"/></svg>Import</button>
+      <input type="file" id="fi" accept=".json" style="display:none">
+      <button class="iobtn" id="btn-dj"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 10v3h12v-3"/><path d="M8 2v8m-3-3l3 3 3-3"/></svg>JSON</button>
+      <button class="iobtn" id="btn-dh"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 10v3h12v-3"/><path d="M8 2v8m-3-3l3 3 3-3"/></svg>HTML</button>
+    </div>
+  </div>
+  <div class="timestamp" id="ts"></div>
+  <div class="frow" id="flt"></div>
+  <div class="cats" id="cats"></div>
+  <div class="tip"><strong>🌁 SF Pro Tip:</strong> Microclimates are real — the Mission can be 22°C while the Sunset is 13°C with fog. Always carry your shell jacket toward the ocean or Golden Gate.</div>
+</div>
+
+<div class="right">
+  <h2>Places to Visit</h2>
+  <p class="rsub">Curated for your family · Drive times from Los Altos</p>
+  <div class="slabel pa" data-sec="pa">🌳 Palo Alto & Peninsula <span class="tog" id="tog-pa">▼</span></div>
+  <div id="sec-pa"></div>
+  <div class="slabel sf" style="margin-top:20px;" data-sec="sf">🌉 San Francisco <span class="tog" id="tog-sf">▼</span></div>
+  <div id="sec-sf"></div>
+</div>
+</div>
+
+<!-- Install banner -->
+<div class="install-banner" id="install-banner">
+  <span class="ib-icon">🌉</span>
+  <div class="ib-text">
+    <div class="ib-title">Install SF Packing List</div>
+    <div class="ib-sub">Add to home screen for offline access</div>
+  </div>
+  <button class="ib-btn" id="install-btn">Install</button>
+  <button class="ib-close" id="install-close">×</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════ SERVICE WORKER ═══════════════════
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(()=>console.log('SW registered')).catch(e=>console.log('SW failed',e));
+}
+
+// ═══════════════════ INSTALL PROMPT ═══════════════════
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;
+  document.getElementById('install-banner').classList.add('show');});
+document.getElementById('install-btn').addEventListener('click',()=>{
+  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('install-banner').classList.remove('show');});}
+  else{toast('Tap Share → Add to Home Screen','ok');}});
+document.getElementById('install-close').addEventListener('click',()=>{document.getElementById('install-banner').classList.remove('show');});
+// iOS detection — show manual install instructions
+if(/iPhone|iPad/.test(navigator.userAgent)&&!window.navigator.standalone){
+  setTimeout(()=>{if(!deferredPrompt){const b=document.getElementById('install-banner');b.classList.add('show');
+    b.querySelector('.ib-sub').textContent='Tap Share ⬆ then "Add to Home Screen"';
+    document.getElementById('install-btn').textContent='Got it';
+    document.getElementById('install-btn').addEventListener('click',()=>b.classList.remove('show'));}},3000);
+}
+
+// ═══════════════════ PERSISTENCE ═══════════════════
+const STORAGE_KEY='sf_packing_state_v2';
+function saveState(){try{const d={categories:S.categories,lastSaved:new Date().toISOString(),openCat:S.openCat,filter:S.filter};localStorage.setItem(STORAGE_KEY,JSON.stringify(d));}catch(e){}}
+function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return false;const d=JSON.parse(raw);if(d.categories&&d.categories.length>0){S.categories=d.categories;S.lastSaved=d.lastSaved||'';S.openCat=d.openCat||S.categories[0].id;S.filter=d.filter||'all';return true;}}catch(e){}return false;}
+
+// ═══════════════════ PLACES ═══════════════════
+const PA_P=[
+  {e:"🏛",g:"linear-gradient(135deg,#667eea,#764ba2)",n:"Stanford University Campus",d:"Walk the sandstone arcades, visit the free Cantor Arts Center, climb Hoover Tower for panoramic views.",t:"10 min"},
+  {e:"🌿",g:"linear-gradient(135deg,#11998e,#38ef7d)",n:"Baylands Nature Preserve",d:"Largest undeveloped marshland in SF Bay. Flat trails for a family walk. Spectacular sunset views.",t:"15 min"},
+  {e:"💻",g:"linear-gradient(135deg,#4facfe,#00f2fe)",n:"Computer History Museum",d:"Mountain View — self-driving cars, early Apple, hands-on demos Isabel will love. Great rainy-day pick.",t:"10 min"},
+  {e:"🦌",g:"linear-gradient(135deg,#a8e063,#56ab2f)",n:"Rancho San Antonio",d:"Right in Los Altos — 3,800 acres of trails, oak woodlands, deer. Farm area with animals for kids.",t:"5 min"},
+  {e:"🍽",g:"linear-gradient(135deg,#f093fb,#f5576c)",n:"Downtown Palo Alto",d:"University Ave — Oren's Hummus, Tamarine, Protégé. Bookshops, cafés, tree-lined evening strolls.",t:"10 min"},
+];
+const SF_P=[
+  {e:"🌉",g:"linear-gradient(135deg,#e94560,#0f3460)",n:"Golden Gate Bridge",d:"Walk or bike 2.7 km each way. Always 5°C colder on the bridge. Best photos from Battery Spencer.",t:"45 min"},
+  {e:"🏚",g:"linear-gradient(135deg,#434343,#000)",n:"Alcatraz Island",d:"Book tickets NOW. Audio tour outstanding (in Spanish). Night tours atmospheric. Allow 3 hours total.",t:"Ferry, Pier 33"},
+  {e:"🦭",g:"linear-gradient(135deg,#00c6ff,#0072ff)",n:"Fisherman's Wharf & Pier 39",d:"Sea lions, Boudin clam chowder bowls, Musée Mécanique arcade. Fun with Isabel. Skip chains.",t:"50 min"},
+  {e:"🏠",g:"linear-gradient(135deg,#fa709a,#fee140)",n:"Alamo Square & Painted Ladies",d:"Iconic 'Full House' Victorians. Photos from east hilltop. Combine with Hayes Valley for lunch.",t:"50 min"},
+  {e:"🌲",g:"linear-gradient(135deg,#0ba360,#3cba92)",n:"Golden Gate Park",d:"California Academy of Sciences (aquarium + planetarium + rainforest) and Japanese Tea Garden.",t:"45 min"},
+  {e:"🎨",g:"linear-gradient(135deg,#f7971e,#ffd200)",n:"Mission District",d:"SF's Latin heart — Balmy Alley murals, La Taqueria, El Farolito. Warmest microclimate in the city.",t:"40 min"},
+  {e:"🏮",g:"linear-gradient(135deg,#eb3349,#f45c43)",n:"Chinatown",d:"Oldest in North America. Dragon Gate on Grant Ave. Dim sum at City View. Back alleys = best vibe.",t:"50 min"},
+];
+function renderPlaces(){
+  document.getElementById("sec-pa").innerHTML=PA_P.map(p=>`<div class="place"><div class="place-hero" style="background:${p.g}"><span class="ph-emoji">${p.e}</span></div><div class="pi"><div class="pn">${p.n}</div><div class="pd">${p.d}</div><div class="ptg pa">📍 ${p.t} from Los Altos</div></div></div>`).join("");
+  document.getElementById("sec-sf").innerHTML=SF_P.map(p=>`<div class="place"><div class="place-hero" style="background:${p.g}"><span class="ph-emoji">${p.e}</span></div><div class="pi"><div class="pn">${p.n}</div><div class="pd">${p.d}</div><div class="ptg sf">📍 ${p.t} from Los Altos</div></div></div>`).join("");
+}
+renderPlaces();
+
+// ═══════════════════ WEATHER ═══════════════════
+const WX=[{d:"Fri 27",h:18,l:11,i:"⛅"},{d:"Sat 28",h:18,l:12,i:"🌤"},{d:"Sun 29",h:19,l:12,i:"☀️"},{d:"Mon 30",h:17,l:11,i:"🌥"},{d:"Tue 31",h:17,l:10,i:"🌧"},{d:"Wed 1",h:15,l:11,i:"🌦"},{d:"Thu 2",h:16,l:10,i:"⛅"},{d:"Fri 3",h:18,l:10,i:"🌤"},{d:"Sat 4",h:18,l:11,i:"☀️"},{d:"Sun 5",h:17,l:10,i:"⛅"}];
+document.getElementById("wr").innerHTML=WX.map(d=>`<div class="wd"><div class="lb">${d.d}</div><div class="ic">${d.i}</div><div class="hi">${d.h}°C</div><div class="lo">${d.l}°</div></div>`).join("");
+
+// ═══════════════════ DEFAULTS + STATE ═══════════════════
+const WT={"T-shirts (short sleeve)":180,"Long-sleeve shirts":220,"Light sweater / quarter-zip":350,"Button-down / collared shirt":200,"Hoodie or casual pullover":400,"Jeans (dark wash)":800,"Chinos or smart-casual pants":500,"Comfortable walking pants":400,"Shorts":250,"Belt":150,"Medium-weight jacket":600,"Windproof / water-resistant shell":300,"Light blazer or sport coat":500,"Vest":350,"Walking shoes / sneakers":700,"Casual shoes or loafers":450,"Flip-flops or slides":200,"Light scarf or buff":100,"Sunglasses (polarized)":30,"Baseball cap or hat":80,"Watch":80,"Wool hat":60,"Wool gloves":50,"Reading glasses":25,"Underwear":60,"Socks (everyday)":40,"Socks (athletic / hiking)":50,"Undershirts":120,"Sleepwear sets":200,"Athletic shorts / leggings":150,"Workout shirts":130,"Running / trail shoes":650,"Swim trunks":150,"Toothbrush & toothpaste":80,"Deodorant":75,"Shampoo & conditioner":100,"Face wash & moisturizer":120,"Sunscreen (SPF 30+)":100,"Lip balm (SPF)":15,"Razor / grooming kit":150,"Cologne / fragrance":50,"Medications / vitamins":100,"Hair brush":80,"Light daypack or crossbody bag":350,"Portable phone charger":200,"Phone charger cable(s)":30,"Laptop + charger":1800,"Travel umbrella (compact)":250,"Headphones / earbuds":250,"Reusable water bottle":150,"Travel wallet / passport holder":100,"Car cigar lighter USB converter":60,"Passport / valid ID":50,"Boarding passes / confirmations":20,"Accommodation confirmation":10,"Credit / debit cards":10,"Cash (USD)":20,"Travel insurance docs":10};
+const IMAP={"Tops":"👕","Bottoms":"👖","Outerwear":"🧥","Footwear":"👟","Accessories":"🧣","Undergarments & Sleepwear":"🩲","Workout & Active":"🏃","Toiletries & Personal Care":"🧴","Gear & Tech":"🎒","Documents & Essentials":"📄"};
+const LIM=23000;
+
+function defaultCats(){return[
+{id:"tops",icon:"👕",title:"Tops",sub:"Layering is your best friend in SF",items:[{id:"t1",name:"T-shirts (short sleeve)",rec:3,packed:3,note:"Breathable cotton or blend",pr:"must",wt:180},{id:"t2",name:"Long-sleeve shirts",rec:2,packed:0,note:"Base layer for cooler mornings",pr:"must",wt:220},{id:"t3",name:"Light sweater / quarter-zip",rec:2,packed:2,note:"Merino or fleece — packable",pr:"must",wt:350},{id:"t4",name:"Button-down / collared shirt",rec:1,packed:4,note:"Dinners, nicer outings",pr:"nice",wt:200},{id:"t5",name:"Hoodie or casual pullover",rec:1,packed:1,note:"Flights, casual layering",pr:"nice",wt:400}]},
+{id:"bottoms",icon:"👖",title:"Bottoms",sub:"Versatile pieces that work day-to-night",items:[{id:"b1",name:"Jeans (dark wash)",rec:1,packed:1,note:"Versatile casual and semi-dressed",pr:"must",wt:800},{id:"b2",name:"Chinos or smart-casual pants",rec:1,packed:1,note:"Dinners, nicer spots",pr:"must",wt:500},{id:"b3",name:"Comfortable walking pants",rec:1,packed:2,note:"Joggers or stretchy khakis",pr:"must",wt:400},{id:"b4",name:"Shorts",rec:1,packed:1,note:"Warmer afternoons or lounging",pr:"nice",wt:250},{id:"b5",name:"Belt",rec:1,packed:1,note:"Reversible black/brown",pr:"nice",wt:150}]},
+{id:"outerwear",icon:"🧥",title:"Outerwear",sub:"Non-negotiable — SF fog & wind",items:[{id:"o1",name:"Medium-weight jacket",rec:1,packed:1,note:"Fleece or puffer for 10°C evenings",pr:"must",wt:600},{id:"o2",name:"Windproof / water-resistant shell",rec:1,packed:1,note:"Your #1 SF essential",pr:"must",wt:300},{id:"o3",name:"Light blazer or sport coat",rec:1,packed:0,note:"Only for nicer dinners",pr:"nice",wt:500},{id:"o4",name:"Vest",rec:1,packed:1,note:"Dark blue",pr:"custom",wt:350}]},
+{id:"footwear",icon:"👟",title:"Footwear",sub:"Hills + walking = comfort over style",items:[{id:"f1",name:"Walking shoes / sneakers",rec:1,packed:1,note:"Wear on plane — SF is hilly",pr:"must",wt:700},{id:"f2",name:"Casual shoes or loafers",rec:1,packed:1,note:"Restaurants, evening outings",pr:"nice",wt:450},{id:"f3",name:"Flip-flops or slides",rec:1,packed:1,note:"Hotel, airport, post-walk",pr:"nice",wt:200}]},
+{id:"accessories",icon:"🧣",title:"Accessories",sub:"Small items, big SF impact",items:[{id:"a1",name:"Light scarf or buff",rec:1,packed:1,note:"Wind near the bay",pr:"must",wt:100},{id:"a2",name:"Sunglasses (polarized)",rec:1,packed:1,note:"UV is deceptive in SF",pr:"must",wt:30},{id:"a3",name:"Baseball cap or hat",rec:1,packed:1,note:"Sun + wind protection",pr:"nice",wt:80},{id:"a4",name:"Watch",rec:1,packed:2,note:"",pr:"nice",wt:80},{id:"a5",name:"Wool hat",rec:1,packed:1,note:"",pr:"custom",wt:60},{id:"a6",name:"Wool gloves",rec:1,packed:1,note:"",pr:"custom",wt:50},{id:"a7",name:"Reading glasses",rec:1,packed:1,note:"",pr:"custom",wt:25}]},
+{id:"under",icon:"🩲",title:"Undergarments & Sleepwear",sub:"Daily basics — 10 nights",items:[{id:"e1",name:"Underwear",rec:8,packed:8,note:"One per day + buffer",pr:"must",wt:60},{id:"e2",name:"Socks (everyday)",rec:5,packed:8,note:"Comfortable crew or ankle",pr:"must",wt:40},{id:"e3",name:"Socks (athletic / hiking)",rec:3,packed:3,note:"Cushioned for long walks",pr:"must",wt:50},{id:"e4",name:"Undershirts",rec:3,packed:0,note:"For layering",pr:"nice",wt:120},{id:"e5",name:"Sleepwear sets",rec:2,packed:2,note:"Lightweight",pr:"must",wt:200}]},
+{id:"fitness",icon:"🏃",title:"Workout & Active",sub:"Exercise or trail exploring",items:[{id:"w1",name:"Athletic shorts / leggings",rec:2,packed:2,note:"Gym, running, trails",pr:"nice",wt:150},{id:"w2",name:"Workout shirts",rec:2,packed:2,note:"Quick-dry",pr:"nice",wt:130},{id:"w3",name:"Running / trail shoes",rec:1,packed:1,note:"If separate from walking shoes",pr:"nice",wt:650},{id:"w4",name:"Swim trunks",rec:1,packed:1,note:"Hotel pool only",pr:"nice",wt:150}]},
+{id:"toiletries",icon:"🧴",title:"Toiletries & Personal Care",sub:"Travel-size — TSA 3-1-1",items:[{id:"p1",name:"Toothbrush & toothpaste",rec:1,packed:0,note:"",pr:"must",wt:80},{id:"p2",name:"Deodorant",rec:1,packed:1,note:"",pr:"must",wt:75},{id:"p3",name:"Shampoo & conditioner",rec:1,packed:2,note:"Travel-size",pr:"nice",wt:100},{id:"p4",name:"Face wash & moisturizer",rec:1,packed:2,note:"SF air is dry + windy",pr:"must",wt:120},{id:"p5",name:"Sunscreen (SPF 30+)",rec:1,packed:0,note:"High UV even overcast",pr:"must",wt:100},{id:"p6",name:"Lip balm (SPF)",rec:1,packed:1,note:"Wind + dry air",pr:"must",wt:15},{id:"p7",name:"Razor / grooming kit",rec:1,packed:1,note:"",pr:"nice",wt:150},{id:"p8",name:"Cologne / fragrance",rec:1,packed:1,note:"Travel-size",pr:"nice",wt:50},{id:"p9",name:"Medications / vitamins",rec:1,packed:1,note:"Prescriptions + melatonin",pr:"must",wt:100},{id:"p10",name:"Hair brush",rec:1,packed:1,note:"",pr:"custom",wt:80}]},
+{id:"gear",icon:"🎒",title:"Gear & Tech",sub:"Stay charged, stay comfortable",items:[{id:"g1",name:"Light daypack or crossbody bag",rec:1,packed:0,note:"Hands-free exploring",pr:"must",wt:350},{id:"g2",name:"Portable phone charger",rec:1,packed:1,note:"10K+ mAh",pr:"must",wt:200},{id:"g3",name:"Phone charger cable(s)",rec:2,packed:1,note:"USB-C / Lightning",pr:"must",wt:30},{id:"g4",name:"Laptop + charger",rec:1,packed:1,note:"If working remotely",pr:"nice",wt:1800},{id:"g5",name:"Travel umbrella (compact)",rec:1,packed:1,note:"Unexpected showers",pr:"must",wt:250},{id:"g6",name:"Headphones / earbuds",rec:1,packed:1,note:"Flights, walks, calls",pr:"must",wt:250},{id:"g7",name:"Reusable water bottle",rec:1,packed:0,note:"Collapsible — refill in SF",pr:"nice",wt:150},{id:"g8",name:"Travel wallet / passport holder",rec:1,packed:1,note:"Keep docs organized",pr:"must",wt:100},{id:"g9",name:"Car cigar lighter USB converter",rec:1,packed:1,note:"",pr:"custom",wt:60}]},
+{id:"docs",icon:"📄",title:"Documents & Essentials",sub:"Don't leave without these",items:[{id:"d1",name:"Passport / valid ID",rec:1,packed:0,note:"Check expiration",pr:"must",wt:50},{id:"d2",name:"Boarding passes / confirmations",rec:1,packed:0,note:"Digital or printed",pr:"must",wt:20},{id:"d3",name:"Accommodation confirmation",rec:1,packed:0,note:"Screenshot or email",pr:"must",wt:10},{id:"d4",name:"Credit / debit cards",rec:3,packed:0,note:"Primary + backup",pr:"must",wt:10},{id:"d5",name:"Cash (USD)",rec:1,packed:0,note:"~$200",pr:"nice",wt:20},{id:"d6",name:"Travel insurance docs",rec:1,packed:1,note:"If applicable",pr:"nice",wt:10}]},
+];}
+
+const S={openCat:"tops",addingTo:null,filter:"all",search:"",uid:100,lastSaved:"",categories:defaultCats()};
+
+// Try loading saved state
+const loaded=loadState();
+
+// ═══════════════════ HELPERS ═══════════════════
+function fi2(id){for(const c of S.categories)for(const it of c.items)if(it.id===id)return it;return null;}
+function fc2(id){return S.categories.find(c=>c.id===id);}
+function ai2(){return S.categories.flatMap(c=>c.items);}
+function gs2(){const a=ai2(),tR=a.reduce((s,i)=>s+i.rec,0),tP=a.reduce((s,i)=>s+Math.min(i.packed,i.rec),0),ms=a.filter(i=>i.pr==="must"),mR=ms.reduce((s,i)=>s+i.rec,0),mP=ms.reduce((s,i)=>s+Math.min(i.packed,i.rec),0);return{tR,tP,mR,mP,tot:a.length,dn:a.filter(i=>i.packed>=i.rec).length};}
+function gw2(){const a=ai2();return{rW:a.reduce((s,i)=>s+i.wt*i.rec,0),pW:a.reduce((s,i)=>s+i.wt*i.packed,0)};}
+function cwt(c){return c.items.reduce((s,i)=>s+i.wt*i.packed,0);}
+function crwt(c){return c.items.reduce((s,i)=>s+i.wt*i.rec,0);}
+function fmtW(g){return g>=1000?(g/1000).toFixed(1)+" kg":g+" g";}
+function pf2(it){const f=S.filter,s=S.search.toLowerCase();let p=true;if(f==="must")p=it.pr==="must";else if(f==="nice")p=it.pr==="nice";else if(f==="custom")p=it.pr==="custom";else if(f==="unpacked")p=it.packed<it.rec;else if(f==="partial")p=it.packed>0&&it.packed<it.rec;if(s&&p)p=it.name.toLowerCase().includes(s);return p;}
+function ps2(pr,full){if(pr==="must")return{t:"MUST",c:full?"var(--g)":"var(--a)",b:full?"rgba(22,163,74,.08)":"var(--al)"};if(pr==="nice")return{t:"NICE",c:full?"var(--g)":"var(--p)",b:full?"rgba(22,163,74,.08)":"var(--pl)"};if(pr==="custom")return{t:"ADDED",c:full?"var(--g)":"var(--b)",b:full?"rgba(22,163,74,.08)":"var(--bl)"};return{t:"",c:"#999",b:"#f5f5f5"};}
+function fCnt(k){const a=ai2();if(k==="all")return a.length;if(k==="must")return a.filter(i=>i.pr==="must").length;if(k==="nice")return a.filter(i=>i.pr==="nice").length;if(k==="custom")return a.filter(i=>i.pr==="custom").length;if(k==="unpacked")return a.filter(i=>i.packed<i.rec).length;if(k==="partial")return a.filter(i=>i.packed>0&&i.packed<i.rec).length;return 0;}
+function toast(m,t){const e=document.getElementById("toast");e.textContent=m;e.className="toast "+t+" show";clearTimeout(e._t);e._t=setTimeout(()=>{e.className="toast "+t;},2500);}
+
+const FLT=[{k:"all",l:"All"},{k:"must",l:"Must-Have"},{k:"nice",l:"Nice-to-Have"},{k:"custom",l:"Added"},{k:"unpacked",l:"Unpacked"},{k:"partial",l:"Partial"}];
+
+function render(){
+  const s=gs2(),w=gw2(),oP=s.tR?Math.round(s.tP/s.tR*100):0,mP=s.mR?Math.round(s.mP/s.mR*100):0,wP=Math.min(100,Math.round(w.pW/LIM*100));
+  const miss=ai2().filter(i=>i.pr==="must"&&i.packed<i.rec);
+  document.getElementById("missing").innerHTML=miss.length?`<div class="ma"><div class="mt">⚠️ ${miss.length} must-have${miss.length>1?'s':''} still missing</div><div class="ml">${miss.map(i=>`<span class="mg">${i.name} (${i.packed}/${i.rec})</span>`).join("")}</div></div>`:"";
+  document.getElementById("sr").innerHTML=`<div class="sc wt"><div class="sn">${fmtW(w.rW)}</div><div class="sl">Recommended</div></div><div class="sc${w.pW>=w.rW?' dn':''}"><div class="sn">${fmtW(w.pW)}</div><div class="sl">Packed</div></div><div class="sc${s.dn===s.tot?' dn':''}"><div class="sn">${s.dn}/${s.tot}</div><div class="sl">Items Done</div></div>`;
+  const gc=wP>=95?"var(--red)":wP>=80?"var(--am)":"var(--g)";
+  document.getElementById("gw").innerHTML=`<div class="gauge"><div class="gl"><span class="gt">Checked Bag (23 kg limit)</span><span class="gv" style="color:${gc}">${fmtW(w.pW)}</span></div><div class="gbar"><div class="gfill" style="width:${wP}%;background:${gc}"></div></div><div class="gsub"><span>0 kg</span><span style="color:${gc};font-weight:600">${wP}%</span><span>23 kg</span></div></div>`;
+  document.getElementById("prog").innerHTML=`<div class="pc${oP===100?' dn':''}"><div class="ph"><span class="pla">Overall</span><span class="pp" style="color:${oP===100?'var(--g)':'var(--a)'}">${oP}%</span></div><div class="pb"><div class="pf" style="width:${oP}%;background:${oP===100?'linear-gradient(90deg,var(--g),#22c55e)':'linear-gradient(90deg,var(--a),#f59e0b)'}"></div></div><div class="ps">${s.tP}/${s.tR} units</div></div><div class="pc${mP===100?' dn':''}"><div class="ph"><span class="pla">Must-Haves</span><span class="pp" style="color:${mP===100?'var(--g)':'#e65100'}">${mP}%</span></div><div class="pb"><div class="pf" style="width:${mP}%;background:${mP===100?'linear-gradient(90deg,var(--g),#22c55e)':'linear-gradient(90deg,#e65100,#ff8a65)'}"></div></div><div class="ps">${s.mP}/${s.mR} essentials</div></div>`;
+  document.getElementById("flt").innerHTML=FLT.map(f=>`<button class="fb${S.filter===f.k?' on':''}" data-flt="${f.k}">${f.l}<span class="fc">${fCnt(f.k)}</span></button>`).join("");
+  document.getElementById("ts").innerHTML=S.lastSaved?`<span class="saved-dot"></span>Auto-saved · ${new Date(S.lastSaved).toLocaleString()}`:"";
+  let h="";
+  S.categories.forEach(cat=>{const fil=cat.items.filter(pf2);if(S.filter!=="all"&&!S.search&&fil.length===0)return;if(S.search&&fil.length===0)return;const isO=S.openCat===cat.id,cR=cat.items.reduce((s,i)=>s+i.rec,0),cP=cat.items.reduce((s,i)=>s+Math.min(i.packed,i.rec),0),allD=cP===cR&&cR>0;const cC=allD?"var(--g)":cP>0?"var(--a)":"#bbb",cB=allD?"var(--gl)":cP>0?"var(--al)":"#f5f5f5";
+  h+=`<div class="cat${isO?' op':''}"><button class="chd" data-cat="${cat.id}"><span class="ci">${cat.icon}</span><div class="cif"><div class="ct${allD?' dn':''}">${cat.title}${allD?' ✓':''}</div><div class="cs">${cat.sub}</div></div><span class="cw">${fmtW(cwt(cat))}</span><div class="cc" style="color:${cC};background:${cB}">${cP}/${cR}</div><svg class="cv${isO?' op':''}" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
+  if(isO){h+=`<div class="itms">`;fil.forEach(it=>{const full=it.packed>=it.rec,part=it.packed>0&&it.packed<it.rec,cls=full?"full":part?"part":"",p=ps2(it.pr,full),nC=full?"match":it.packed>it.rec?"over":part?"part":"zero",iw=it.wt*it.packed;h+=`<div class="itm ${cls}"><div class="inf"><div class="tp"><span>${it.name}</span>${p.t?`<span class="ptag" style="color:${p.c};background:${p.b};opacity:${full?.5:.85}">${p.t}</span>`:''}</div>${it.note?`<div class="nt">${it.note}</div>`:''}<div class="wg">⚖ ${it.wt}g each${it.packed>0?' · <strong>'+fmtW(iw)+'</strong> packed':''}</div></div><div class="stp"><button class="sb" data-adj="${it.id}" data-d="-1">−</button><div class="sv"><div class="n ${nC}">${it.packed}</div><div class="d">of ${it.rec}</div></div><button class="sb" data-adj="${it.id}" data-d="1">+</button></div>${it.pr==="custom"?`<button class="rm" data-rm="${it.id}" data-cat="${cat.id}">×</button>`:''}</div>`;});
+    if(S.addingTo===cat.id){h+=`<div class="af"><div class="at">+ Add Custom Item</div><div class="row"><input class="fn" id="af-n" placeholder="Item name"><input class="fq" id="af-q" value="1" placeholder="Rec"><input class="fw" id="af-w" value="100" placeholder="Wt(g)"><input class="fnt" id="af-t" placeholder="Note"></div><div class="acts"><button class="ba" id="af-ok" data-cat="${cat.id}">Add</button><button class="bc2" id="af-no">Cancel</button></div></div>`;}
+    else{h+=`<button class="abtn" data-addto="${cat.id}"><span style="font-size:15px">+</span> Add to ${cat.title.toLowerCase()}</button>`;}h+=`</div>`;}h+=`</div>`;});
+  document.getElementById("cats").innerHTML=h;
+  if(S.addingTo)setTimeout(()=>{const e=document.getElementById("af-n");if(e)e.focus();},20);
+}
+
+// ═══════════════════ EVENTS ═══════════════════
+document.addEventListener("click",function(e){
+  const cb=e.target.closest(".chd[data-cat]");if(cb){S.openCat=S.openCat===cb.dataset.cat?null:cb.dataset.cat;S.addingTo=null;render();saveState();return;}
+  const adj=e.target.closest("[data-adj]");if(adj){const it=fi2(adj.dataset.adj);if(it){it.packed=Math.max(0,it.packed+parseInt(adj.dataset.d));render();saveState();}return;}
+  const rm=e.target.closest("[data-rm]");if(rm){const cat=fc2(rm.dataset.cat);if(cat){cat.items=cat.items.filter(i=>i.id!==rm.dataset.rm);render();saveState();}return;}
+  const flt=e.target.closest("[data-flt]");if(flt){S.filter=flt.dataset.flt;render();return;}
+  const at=e.target.closest("[data-addto]");if(at){S.addingTo=at.dataset.addto;render();return;}
+  if(e.target.id==="af-ok"){subAdd(e.target.dataset.cat);return;}
+  if(e.target.id==="af-no"){S.addingTo=null;render();return;}
+  const sec=e.target.closest("[data-sec]");if(sec){const id=sec.dataset.sec;const el=document.getElementById("sec-"+id);const tog=document.getElementById("tog-"+id);if(el.style.display==="none"){el.style.display="";tog.textContent="▼";}else{el.style.display="none";tog.textContent="▶";}return;}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&S.addingTo){const ok=document.getElementById("af-ok");if(ok)subAdd(ok.dataset.cat);}});
+document.getElementById("search").addEventListener("input",function(e){S.search=e.target.value;render();document.getElementById("search").focus();});
+
+function subAdd(cid){const n=document.getElementById("af-n"),q=document.getElementById("af-q"),w=document.getElementById("af-w"),t=document.getElementById("af-t");if(!n)return;const name=n.value.trim();if(!name)return;const rec=Math.max(1,parseInt(q.value)||1),wt=Math.max(1,parseInt(w.value)||100),note=t.value.trim();const cat=fc2(cid);if(cat){S.uid++;cat.items.push({id:"c"+S.uid+"_"+Date.now(),name,rec,packed:0,note,pr:"custom",wt});}render();saveState();setTimeout(()=>{const e=document.getElementById("af-n");if(e)e.focus();},20);}
+
+// ═══════════════════ DOWNLOAD / IMPORT ═══════════════════
+document.getElementById("btn-dj").addEventListener("click",function(){S.lastSaved=new Date().toISOString();const w=gw2();const data={trip:{destination:"San Francisco, CA",dates:"Mar 27 – Apr 5, 2026",nights:10},weather:WX.map(x=>({day:x.d,high_c:x.h,low_c:x.l})),categories:S.categories.map(c=>({category:c.title,icon:c.icon,subtitle:c.sub,weight_packed_g:cwt(c),weight_recommended_g:crwt(c),items:c.items.map(i=>({name:i.name,recommended:i.rec,packed:i.packed,weight_per_unit_g:i.wt,weight_packed_g:i.wt*i.packed,note:i.note,priority:i.pr,complete:i.packed>=i.rec}))})),totals:{recommended_weight_g:w.rW,packed_weight_g:w.pW,...gs2()},exported_at:S.lastSaved};dl2(JSON.stringify(data,null,2),"sf-packing-list.json","application/json");render();saveState();toast("JSON exported","ok");});
+document.getElementById("btn-dh").addEventListener("click",function(){dl2(document.documentElement.outerHTML,"sf-packing-list.html","text/html");toast("HTML exported","ok");});
+function dl2(c,n,t){const b=new Blob([c],{type:t});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click();URL.revokeObjectURL(a.href);}
+document.getElementById("btn-up").addEventListener("click",()=>document.getElementById("fi").click());
+document.getElementById("fi").addEventListener("change",function(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=function(ev){try{const data=JSON.parse(ev.target.result);if(!data.categories||!Array.isArray(data.categories)){toast("Invalid JSON","err");return;}const nc=[];data.categories.forEach((jc,ci)=>{const title=jc.category||("Cat "+(ci+1));const ex=S.categories.find(c=>c.title.toLowerCase()===title.toLowerCase());const icon=jc.icon||(ex?ex.icon:IMAP[title]||"📦");const sub=jc.subtitle||(ex?ex.sub:title);const id=ex?ex.id:"imp_"+ci+"_"+Date.now();const items=(jc.items||[]).map((ji,ii)=>{S.uid++;return{id:"imp_"+S.uid+"_"+ii,name:ji.name||"?",rec:typeof ji.recommended==="number"?ji.recommended:1,packed:typeof ji.packed==="number"?ji.packed:0,note:ji.note||"",pr:ji.priority||"nice",wt:typeof ji.weight_per_unit_g==="number"?ji.weight_per_unit_g:(WT[ji.name]||100)};});nc.push({id,icon,title,sub,items});});S.categories=nc;S.openCat=nc.length?nc[0].id:null;S.addingTo=null;S.filter="all";S.search="";S.lastSaved=data.exported_at||new Date().toISOString();document.getElementById("search").value="";render();saveState();toast(`Imported ${gs2().tot} items`,"ok");}catch(err){console.error(err);toast("Failed to parse JSON","err");}};reader.readAsText(file);e.target.value="";});
+
+// ═══════════════════ INIT ═══════════════════
+render();
+if(loaded)toast("Welcome back — your list was restored","ok");
+</script>
+</body>
+</html>
